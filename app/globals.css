@@ -1,26 +1,233 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Marca da Virt */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-fundo: #050d1c;
+  --color-fundo-2: #061124;
+  --color-cartao: #0b1c38;
+  --color-azul: #138cff;
+  --color-azul-escuro: #0a6fd6;
+  --color-turquesa: #31ebd2;
+  --color-turquesa-escuro: #007b76;
+  --color-claro: #f2f6fb;
+  --color-tinta: #0a1b36;
+  --color-tinta-2: #4a5d78;
+  --color-texto-2: #afc0d8;
+
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-display: var(--font-space-grotesk), Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  /* Espaço para o menu fixo ao pular para uma seção */
+  scroll-padding-top: 88px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: var(--color-fundo);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Largura padrão do conteúdo */
+.w {
+  width: min(1240px, 90%);
+  margin-inline: auto;
+}
+
+/* Títulos */
+.hd {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+}
+
+/* Botão que sobe levemente no hover */
+.lift {
+  transition:
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(49, 235, 210, 0.25);
+}
+
+/* Palavra que alterna no título */
+.rot {
+  display: inline-block;
+  height: 1.08em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.rot > span {
+  display: flex;
+  flex-direction: column;
+  animation: rot 11s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.rot > span > span {
+  height: 1.08em;
+  line-height: 1.08em;
+  white-space: nowrap;
+}
+@keyframes rot {
+  0%,
+  20% {
+    transform: translateY(0);
+  }
+  25%,
+  45% {
+    transform: translateY(-1.08em);
+  }
+  50%,
+  70% {
+    transform: translateY(-2.16em);
+  }
+  75%,
+  95% {
+    transform: translateY(-3.24em);
+  }
+  100% {
+    transform: translateY(-4.32em);
+  }
+}
+
+/* Rede animada do topo */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.dash {
+  stroke-dasharray: 6 8;
+  animation: dash 1.6s linear infinite;
+}
+@keyframes dash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(49, 235, 210, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(49, 235, 210, 0);
+  }
+}
+
+.blink {
+  animation: blink 1.4s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.glow {
+  animation: glow 4s ease-in-out infinite;
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+/* Faixa de clientes rolando */
+.mqw {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+.mq {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: mq 38s linear infinite;
+}
+.mqw:hover .mq {
+  animation-play-state: paused;
+}
+@keyframes mq {
+  to {
+    transform: translateX(calc(-50% - 10px));
+  }
+}
+
+/* Sem animação: tudo parado e visível */
+@media (prefers-reduced-motion: reduce) {
+  .rot > span,
+  .float,
+  .dash,
+  .pulse,
+  .blink,
+  .glow,
+  .mq {
+    animation: none !important;
+  }
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
+  /* Pontinhos da rede (animação SVG) ficam escondidos */
+  .pkt {
+    display: none;
+  }
+  /* Logos parados: mostra todos, quebrando a linha, sem a cópia repetida */
+  .mqw {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .mq {
+    width: min(1240px, 90%);
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .mq [data-copia] {
+    display: none;
+  }
+}
+
+/* Logos parados no celular: duas colunas para a lista não ficar comprida */
+@media (prefers-reduced-motion: reduce) and (max-width: 600px) {
+  .mq {
+    gap: 12px;
+  }
+  .mq > li {
+    width: calc(50% - 6px);
+    height: 80px;
+  }
+  .mq img {
+    width: 85%;
+    max-height: 52px;
+  }
 }
