@@ -5,6 +5,8 @@
 Site institucional da Virt Soluções, empresa de gestão de TI. Feito pela Nofer (Miguel e Adrian).
 O cliente (Rodrigo, da Virt) publica o site sozinho no servidor dele. Nós entregamos só os arquivos prontos.
 
+Contexto, decisões, estado e histórico das sessões: [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md). Leia-o no início de cada sessão. Ao fim de cada sessão, atualize o "Estado atual" e acrescente uma entrada no topo do "Registro de sessões".
+
 ## Stack e entrega
 
 - Next.js com TypeScript e Tailwind, código em `app/`, componentes em `app/components/`.

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<!--
+  Modelo da imagem de prévia public/images/og.png (1200x630).
+  Como gerar: troque LOGO e MARCA pelos arquivos public/images/logo/virt.svg e marca.svg
+  (caminho ou data URI), abra no Chrome com janela de 1200x630 e tire a captura da tela
+  (foi feito com puppeteer-core + Chrome instalado, em 22/12/2026).
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&family=Space+Grotesk:wght@700&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #050D1C; color: #fff; font-family: Inter, Arial, sans-serif; }
+  .tela { position: relative; width: 1200px; height: 630px; padding: 72px 80px;
+    background:
+      radial-gradient(ellipse 55% 60% at 85% 10%, rgba(19,140,255,.30), transparent 70%),
+      radial-gradient(ellipse 40% 45% at 10% 100%, rgba(49,235,210,.12), transparent 70%),
+      #050D1C; }
+  .pontos { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 24px 24px; }
+  .logo { position: relative; display: block; width: 230px; }
+  .tag { position: relative; display: inline-flex; align-items: center; gap: 12px; margin-top: 44px; padding: 10px 20px; border-radius: 999px;
+    border: 1px solid rgba(49,235,210,.35); background: rgba(49,235,210,.07); color: #31EBD2; font-size: 20px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
+  .tag i { width: 10px; height: 10px; border-radius: 50%; background: #31EBD2; }
+  h1 { position: relative; margin-top: 26px; font-family: 'Space Grotesk', Arial, sans-serif; font-size: 76px; line-height: 1.06; letter-spacing: -.035em; max-width: 820px; }
+  h1 span { color: #31EBD2; }
+  p { position: relative; margin-top: 26px; font-size: 26px; color: #AFC0D8; }
+  .marca { position: absolute; right: 80px; bottom: 72px; width: 190px; height: 190px; border-radius: 52px; background: #0B1C38;
+    border: 1.5px solid rgba(49,235,210,.45); display: grid; place-items: center; box-shadow: 0 0 120px rgba(49,235,210,.25); }
+  .marca img { width: 108px; }
+</style>
+</head>
+<body>
+  <div class="tela">
+    <div class="pontos"></div>
+    <img class="logo" src="LOGO" alt="">
+    <div class="tag"><i></i>Gestão de TI</div>
+    <h1>A TI da sua empresa <span>sempre funcionando.</span></h1>
+    <p>Gestão de TI · Segurança · Backup em nuvem · Monitoramento</p>
+    <div class="marca"><img src="MARCA" alt=""></div>
+  </div>
+</body>
+</html>
