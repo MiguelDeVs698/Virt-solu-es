@@ -55,6 +55,7 @@ Decisões que não estão no design nem no CLAUDE.md, ou que o completam.
 | 22/12/2026 | `.gitattributes` força LF em `.sh`, `Dockerfile`, `nginx.conf`, `.dockerignore`, `.env.example`, `api/*.js`; `empacotar.mjs` também converte para LF ao montar o zip | Com CRLF, o `40-start-api.sh` quebraria no Alpine (mesmo problema que deu na Nofer/Square Cloud) |
 | 22/12/2026 | `.gitignore`: `.env` e `.env.*` ignorados, `!.env.example` liberado; ignora `virt-site.zip`, `entrega/` e `api/node_modules/` | O padrão `.env*` do Next escondia o `.env.example` |
 | 22/12/2026 | LEIAME com o comando `docker run` **exato** do CLAUDE.md; `--restart unless-stopped` só como dica | Não mudar o comando combinado com o cliente |
+| 22/12/2026 | `push.default = upstream` na config local do git | O branch local é `master` e o remoto é `main`; sem isso o `git push` sozinho falha |
 | 22/12/2026 | Commits com o e-mail anônimo do GitHub (`253543538+MiguelDeVs698@users.noreply.github.com`, `user.email` só neste repositório) | O GitHub bloqueia push que expõe o e-mail pessoal (GH007) |
 
 ## Estado atual (22/12/2026, fim da sessão)
@@ -74,7 +75,7 @@ O site está **completo e pronto para entrega**. O `virt-site.zip` (835 KB) é g
 - Acessibilidade (axe-core, WCAG 2.2 AA + boas práticas) em `/`, `/privacidade/` e 404, em 360 e 1440px: **nenhum problema**.
 - Zip: 81 arquivos; sem `.env`, `node_modules` ou `.git`; arquivos do Linux com LF; contém `robots.txt`, `sitemap.xml` e `og.png`.
 - Meta `og:image` = `https://www.virtsolucoes.com.br/images/og.png`.
-- Push no GitHub (`fe55fa6` em `origin/main`); no repositório não há nenhum `.env`, só o `.env.example`.
+- Push no GitHub (último: `4e3c743` em `origin/main`); no repositório não há nenhum `.env`, só o `.env.example`.
 
 ### Não verificado
 - **`docker build` / `docker run`: nunca testados** — não há Docker na máquina do Miguel. O `nginx.conf` e o `Dockerfile` são os do CLAUDE.md, sem alteração.
