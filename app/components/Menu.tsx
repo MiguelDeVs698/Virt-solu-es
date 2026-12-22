@@ -28,7 +28,7 @@ export default function Menu() {
   return (
     <header className="sticky top-0 z-20 border-b border-white/6 bg-[rgba(5,13,28,.82)] py-3.5 backdrop-blur-md">
       <div className="w flex items-center justify-between gap-2.5 min-[901px]:gap-5">
-        <a href="#topo" aria-label="Virt Soluções, início" className="shrink-0" onClick={fechar}>
+        <a href="/#topo" aria-label="Virt Soluções, início" className="shrink-0" onClick={fechar}>
           <Image
             src="/images/logo/virt.svg"
             alt="Virt Soluções"
@@ -56,7 +56,7 @@ export default function Menu() {
 
         <div className="flex items-center gap-2">
           <a
-            href="#contato"
+            href="/#contato"
             onClick={fechar}
             className="lift inline-flex min-h-11 items-center whitespace-nowrap rounded-full bg-turquesa px-4 py-3 text-[14.5px] font-semibold text-[#04121F] hover:text-[#04121F] min-[400px]:px-5"
           >

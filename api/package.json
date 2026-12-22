@@ -1,0 +1,16 @@
+{
+  "name": "virt-site-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Serviço do formulário de contato do site da Virt (envia e-mail por SMTP).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "11.1.0"
+  }
+}

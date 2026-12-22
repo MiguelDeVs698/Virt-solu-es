@@ -1,0 +1,8 @@
+# Ignora tudo e libera só o que a imagem precisa. O .env nunca entra.
+*
+!out/
+!api/
+api/node_modules
+!nginx.conf
+!40-start-api.sh
+!Dockerfile

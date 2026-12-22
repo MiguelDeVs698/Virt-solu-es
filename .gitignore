@@ -20,6 +20,11 @@
 # production
 /build
 
+# pacote de entrega (gerado por npm run empacotar)
+/virt-site.zip
+/entrega/
+/api/node_modules/
+
 # misc
 .DS_Store
 *.pem
@@ -30,8 +35,10 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# env files: o .env tem a senha do SMTP e nunca vai para o git
+.env
+.env.*
+!.env.example
 
 # vercel
 .vercel

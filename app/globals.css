@@ -181,6 +181,108 @@ body {
   }
 }
 
+/* Serviços: abas e ilustrações */
+.tab {
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    transform 0.3s;
+}
+.tab:hover {
+  transform: translateX(6px);
+}
+.bar {
+  animation: bar 6s linear forwards;
+}
+@keyframes bar {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+.pin {
+  animation: pin 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes pin {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+.scan {
+  animation: scan 2.6s ease-in-out infinite;
+}
+@keyframes scan {
+  0%,
+  100% {
+    transform: translateY(-70px);
+  }
+  50% {
+    transform: translateY(70px);
+  }
+}
+.fill {
+  animation: fill 3.2s ease-in-out infinite;
+}
+@keyframes fill {
+  0% {
+    width: 6%;
+  }
+  80%,
+  100% {
+    width: 100%;
+  }
+}
+.draw {
+  stroke-dasharray: 700;
+  animation: draw 3.5s ease-out infinite;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 700;
+  }
+  60%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Painel "ao vivo" */
+.feedw {
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+.feed {
+  animation: feed 18s linear infinite;
+}
+@keyframes feed {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Revelar ao rolar (a classe .js é colocada no <html> antes de a página aparecer) */
+@media (prefers-reduced-motion: no-preference) {
+  .js .rv {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+      opacity 0.7s ease-out,
+      transform 0.7s ease-out;
+  }
+  .js .line {
+    transform: scaleX(0);
+    transition: transform 1.4s ease-out 0.2s;
+  }
+  .js .rv.visivel,
+  .js .line.visivel {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Sem animação: tudo parado e visível */
 @media (prefers-reduced-motion: reduce) {
   .rot > span,
@@ -189,8 +291,37 @@ body {
   .pulse,
   .blink,
   .glow,
-  .mq {
+  .mq,
+  .bar,
+  .pin,
+  .scan,
+  .fill,
+  .draw,
+  .feed {
     animation: none !important;
+  }
+  .tab,
+  .tab:hover {
+    transition: none;
+    transform: none;
+  }
+  /* Ilustrações paradas no estado final */
+  .bar {
+    display: none;
+  }
+  .fill {
+    width: 100%;
+  }
+  .scan {
+    display: none;
+  }
+  .feedw {
+    height: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .feed [data-copia] {
+    display: none;
   }
   .lift,
   .lift:hover {
