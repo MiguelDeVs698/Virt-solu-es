@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site da Virt Soluções
 
-## Getting Started
+Site institucional da Virt Soluções (gestão de TI, João Pessoa), feito pela Nofer.
+Next.js com export estático + um serviço Node pequeno para o formulário de contato,
+entregue ao cliente como `virt-site.zip` para rodar com Docker (nginx:alpine).
 
-First, run the development server:
+Regras do projeto, marca e decisões do cliente: veja o `CLAUDE.md`.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Desenvolvimento
+
+```sh
+npm install
+npm run dev          # http://localhost:3000 (o formulário não envia: não há API no dev)
+npm run lint
+npm run build        # gera a pasta out/
+npx serve out        # confere a pasta out/ como ela vai ao ar
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Estrutura:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- `app/page.tsx` monta a página; cada seção está em `app/components/`.
+- `app/lib/site.ts` reúne contatos, links e o endereço do site (`SITE_URL`).
+- `app/privacidade/` é a Política de privacidade (texto-modelo, revisar antes de publicar).
+- `api/server.js` é o serviço do formulário (Node + nodemailer, sem framework).
+- `public/images/og.png` é a imagem de prévia do link (1200×630).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Testar o formulário sem o servidor do cliente
 
-## Learn More
+Rode a API com uma conta SMTP de testes (nunca use a senha real no seu computador):
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+cd api && npm install && cd ..
+SMTP_HOST=... SMTP_PORT=587 SMTP_SECURE=false SMTP_USER=... SMTP_PASS=... \
+MAIL_FROM="Site Virt <...>" MAIL_TO=... node api/server.js
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+curl -X POST http://127.0.0.1:3000/api/contato -H "Content-Type: application/json" \
+  -d '{"nome":"Teste","email":"teste@exemplo.com","mensagem":"Oi","consentimento":true}'
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Com Docker instalado: `docker build -t virt-site .` e
+`docker run -p 80:80 --env-file .env virt-site`, depois abra http://localhost.
 
-## Deploy on Vercel
+## Entrega
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```sh
+npm run empacotar    # build + virt-site.zip na raiz do projeto
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O zip leva `out/`, `api/` (sem `node_modules`), `Dockerfile`, `nginx.conf`, `.dockerignore`,
+`40-start-api.sh`, `.env.example` e `LEIAME.md` (instruções para o cliente). Nunca leva `.env`.
+
+## Ajustes e suporte
+
+O cliente (Rodrigo, da Virt) pede ajustes e suporte à Nofer pelo Instagram
+[@nofertech](https://www.instagram.com/nofertech). A Nofer altera aqui, gera um novo
+`virt-site.zip` e envia; o cliente publica seguindo o `LEIAME.md` ("Para atualizar o site").

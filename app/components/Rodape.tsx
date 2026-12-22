@@ -23,11 +23,11 @@ export default function Rodape() {
         </ul>
         <p className="text-sm text-[#8DA0BD]">
           © <Ano /> Virt Soluções · Site por{" "}
-          <a href={NOFER} {...externo} className="text-turquesa hover:text-[#9BF7EC]">
+          <a href={NOFER} {...externo} className="text-turquesa underline underline-offset-2 hover:text-[#9BF7EC]">
             Nofer
           </a>
           {" · "}
-          <a href="/privacidade/" className="text-turquesa hover:text-[#9BF7EC]">
+          <a href="/privacidade/" className="text-turquesa underline underline-offset-2 hover:text-[#9BF7EC]">
             Privacidade
           </a>
         </p>

@@ -1,7 +1,8 @@
 // Dados da Virt usados em várias partes do site.
 
-// Endereço público do site (usado na imagem de prévia do link). Confirmar com o cliente.
-export const SITE_URL = "https://virtsolucoes.com.br";
+// Endereço público do site (prévia do link no WhatsApp, sitemap). Em dez/2026 só o endereço
+// com www tinha certificado HTTPS válido.
+export const SITE_URL = "https://www.virtsolucoes.com.br";
 
 const MENSAGEM_WHATSAPP =
   "Olá! Vim pelo site da Virt e gostaria de falar sobre a TI da minha empresa.";
